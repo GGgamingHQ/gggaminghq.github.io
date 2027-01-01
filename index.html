@@ -794,7 +794,7 @@
       <p class="hero__sub">Play solo or with friends, on your PC or your phone. Everything here is free to play.</p>
       <div class="hero__links">
         <a class="hero__cta" href="#ggscape">Play GGscape <span aria-hidden="true">↓</span></a>
-        <a class="hero__link" href="https://discord.gg/PTwyDTFyR" target="_blank" rel="noopener noreferrer">Join Discord</a>
+        <a class="hero__link" href="https://discord.gg/TdXBrYDzxa" data-discord target="_blank" rel="noopener noreferrer">Join Discord</a>
         <a class="hero__link" href="#next">Coming next</a>
         <a class="hero__link" href="#visitors">Leave a comment or idea</a>
         <a class="hero__link" href="#donate">Support the games</a>
@@ -919,14 +919,14 @@
           Every bit helps keep the world online and the next game moving.
         </p>
         <div class="donate__actions">
-          <a class="donate__btn donate__btn--discord" href="https://discord.gg/PTwyDTFyR" target="_blank" rel="noopener noreferrer">
+          <a class="donate__btn donate__btn--discord" href="https://discord.gg/TdXBrYDzxa" data-discord target="_blank" rel="noopener noreferrer">
             Join Discord
           </a>
           <a class="donate__btn" href="https://paypal.me/kd19902" target="_blank" rel="noopener noreferrer">
             Donate via PayPal
           </a>
           <p class="donate__note">
-            Discord: <a href="https://discord.gg/PTwyDTFyR" target="_blank" rel="noopener noreferrer">discord.gg/PTwyDTFyR</a>
+            Discord: <a href="https://discord.gg/TdXBrYDzxa" data-discord target="_blank" rel="noopener noreferrer">discord.gg/TdXBrYDzxa</a>
             · PayPal: <a href="https://paypal.me/kd19902" target="_blank" rel="noopener noreferrer">paypal.me/kd19902</a>.
             Optional. The games stay free either way.
           </p>
@@ -954,7 +954,7 @@
       <div class="credits-body">
         <p><strong>Site:</strong> GGdropman's Games</p>
         <p><strong>Creator:</strong> GGdropman</p>
-        <p><strong>Discord:</strong> <a href="https://discord.gg/PTwyDTFyR" target="_blank" rel="noopener noreferrer">discord.gg/PTwyDTFyR</a></p>
+        <p><strong>Discord:</strong> <a href="https://discord.gg/TdXBrYDzxa" data-discord target="_blank" rel="noopener noreferrer">discord.gg/TdXBrYDzxa</a></p>
         <p><strong>Donate:</strong> <a href="https://paypal.me/kd19902" target="_blank" rel="noopener noreferrer">paypal.me/kd19902</a></p>
         <p><strong>Partner / close friend:</strong> <a href="https://ynot-gzo.github.io/GameZoneOfficial/" target="_blank" rel="noopener noreferrer">GameZone Official</a></p>
         <p><strong>Games:</strong></p>
@@ -982,7 +982,7 @@
       <div class="osrs-modal-actions">
         <a class="donate__btn osrs__btn" href="https://github.com/GGmodding/custom-osrs/releases/download/game/Custom-OSRS.zip">Windows</a>
         <a class="donate__btn osrs__btn" href="https://github.com/GGmodding/custom-osrs/releases/download/game/GGscape.apk">Android</a>
-        <a class="donate__btn donate__btn--discord" href="https://discord.gg/PTwyDTFyR" target="_blank" rel="noopener noreferrer">Help on Discord</a>
+        <a class="donate__btn donate__btn--discord" href="https://discord.gg/TdXBrYDzxa" data-discord target="_blank" rel="noopener noreferrer">Help on Discord</a>
       </div>
     </div>
   </div>
@@ -991,6 +991,12 @@
   <script>
     (() => {
       const REPO = "GGmodding/ggdropmansmoddingtools";
+      // The Discord invite (set to never expire). Change it here and every Discord link on the page follows.
+      const DISCORD_INVITE = "https://discord.gg/TdXBrYDzxa";
+      document.querySelectorAll("a[data-discord]").forEach((link) => {
+        link.href = DISCORD_INVITE;
+        if (/^discord\.gg\//.test(link.textContent.trim())) link.textContent = DISCORD_INVITE.replace(/^https:\/\//, "");
+      });
       const LOCAL_KEY = "gg_visitor_posts_v1";
       const KIND_LABEL = {
         comment: "Comment",
