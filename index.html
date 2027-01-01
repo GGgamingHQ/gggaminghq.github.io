@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>GGdropman's Games · GGscape</title>
+  <title>GGgaming · GGscape</title>
   <meta name="description" content="GGscape: GGdropman's free Old School RuneScape private server for Windows and Android, plus more games on the way." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -789,7 +789,7 @@
 
   <div class="page">
     <header class="hero">
-      <h1 class="hero__brand">GGdropman's Games</h1>
+      <h1 class="hero__brand">GGgaming</h1>
       <p class="hero__tag">Home of GGscape, my own free Old School RuneScape world, and every game I make next.</p>
       <p class="hero__sub">Play solo or with friends, on your PC or your phone. Everything here is free to play.</p>
       <div class="hero__links">
@@ -894,7 +894,7 @@
             <div class="visitors-form__actions">
               <button type="submit" class="visitors-form__submit">Post to GitHub</button>
               <p class="visitors-form__hint">Opens a pre-filled
-                <a href="https://github.com/GGmodding/ggdropmansmoddingtools/issues/new?template=visitor.yml" target="_blank" rel="noopener noreferrer">issue</a>
+                <a href="https://github.com/GGmodding/GGgaming/issues/new?template=visitor.yml" target="_blank" rel="noopener noreferrer">issue</a>
                 (GitHub account needed). Your note also stays on this board in this browser.</p>
             </div>
           </form>
@@ -952,7 +952,7 @@
         <button type="button" class="modal-close" id="credits-close" aria-label="Close">×</button>
       </div>
       <div class="credits-body">
-        <p><strong>Site:</strong> GGdropman's Games</p>
+        <p><strong>Site:</strong> GGgaming</p>
         <p><strong>Creator:</strong> GGdropman</p>
         <p><strong>Discord:</strong> <a href="https://discord.gg/TdXBrYDzxa" data-discord target="_blank" rel="noopener noreferrer">discord.gg/TdXBrYDzxa</a></p>
         <p><strong>Donate:</strong> <a href="https://paypal.me/kd19902" target="_blank" rel="noopener noreferrer">paypal.me/kd19902</a></p>
@@ -990,7 +990,7 @@
 
   <script>
     (() => {
-      const REPO = "GGmodding/ggdropmansmoddingtools";
+      const REPO = "GGmodding/GGgaming";
       // The Discord invite (set to never expire). Change it here and every Discord link on the page follows.
       const DISCORD_INVITE = "https://discord.gg/TdXBrYDzxa";
       document.querySelectorAll("a[data-discord]").forEach((link) => {
@@ -1166,7 +1166,7 @@
 
         const seen = new Set();
         const merged = [];
-        // Only notes from the GGdropman's Games relaunch on; older ones were about the retired tools.
+        // Only notes from the GGgaming relaunch on; older ones were about the retired tools.
         const SINCE = "2027-01-01";
         for (const e of [...local, ...remote, ...curated].filter((x) => KIND_LABEL[x.kind] && String(x.date || "") >= SINCE)) {
           const key = (e.url || "") + "|" + (e.message || "").slice(0, 80) + "|" + (e.date || "");
@@ -1214,7 +1214,7 @@
           (game || "(none)") +
           "\n\n**Message:**\n" +
           message +
-          "\n\n---\n_Submitted from the GGdropman's Games Visitors board._\n";
+          "\n\n---\n_Submitted from the GGgaming Visitors board._\n";
 
         const url =
           "https://github.com/" +

@@ -1,3 +1,3 @@
 @echo off
-title ggdropmansmoddingtools
+title GGgaming
 start "" "%~dp0index.html"
