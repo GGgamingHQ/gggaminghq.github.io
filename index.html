@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>GGdropmans Modding Tools</title>
+  <title>GGdropman's Games · GGscape</title>
+  <meta name="description" content="GGscape: GGdropman's free Old School RuneScape private server for Windows and Android, plus more games on the way." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -16,16 +17,6 @@
       --mako: #3dffb0;
       --vault: #ffd200;
       --pal: #6ee7ff;
-      --epoch: #ffb454;
-      --hades: #ff5a3d;
-      --diablo: #c45a2d;
-      --schedule: #7ec8ff;
-      --sod2: #c45a2a;
-      --subnautica: #3de0c8;
-      --grounded: #8fbf4a;
-      --abyss: #3ec8c8;
-      --shell: #c45a3a;
-      --steam: #66c0f4;
       --visitor: #e8a87c;
       --donate: #f0c14a;
       --discord: #5865f2;
@@ -627,352 +618,58 @@
       max-width: 40rem;
     }
 
-    /* —— Tools tabs —— */
-    .tools-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 4px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: rgba(12, 16, 24, 0.72);
-      backdrop-filter: blur(8px);
-    }
-
-    .tools-tab {
-      flex: 1 1 auto;
-      min-width: 7.5rem;
-      padding: 0.7rem 1rem;
-      border: 1px solid transparent;
-      border-radius: 8px;
-      background: transparent;
-      color: rgba(255, 255, 255, 0.62);
-      font-family: var(--font-ui);
-      font-size: 0.95rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
-    }
-
-    .tools-tab:hover {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.05);
-    }
-
-    .tools-tab[aria-selected="true"] {
-      color: #0b0e14;
-      background: var(--gold);
-      border-color: color-mix(in srgb, var(--gold) 70%, #fff);
-    }
-
-    .tools-panel {
-      display: none;
-      flex-direction: column;
-      gap: 14px;
-      animation: rise-in 0.35s ease both;
-    }
-
-    .tools-panel.is-active {
-      display: flex;
-    }
-
-    .tools-panel__sub {
-      font-size: 0.95rem;
-      color: rgba(255, 255, 255, 0.55);
-      line-height: 1.45;
-      max-width: 40rem;
-      padding: 0 2px;
-    }
-
-    .tools-panel__sub a { color: var(--gold); }
-
+    /* —— Future games —— */
     .hud-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 14px;
     }
 
-    /* —— Tiles —— */
-    .tile {
-      --accent: #88a;
+    .soon-card {
       position: relative;
       display: flex;
       flex-direction: column;
-      justify-content: flex-end;
-      min-height: 148px;
-      padding: 0;
-      overflow: hidden;
-      isolation: isolate;
+      gap: 8px;
+      min-height: 150px;
+      padding: 20px;
       border-radius: 10px;
-      border: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
-      background: #12161f;
+      border: 2px dashed rgba(255, 255, 255, 0.18);
+      background:
+        radial-gradient(ellipse 80% 70% at 100% 0%, color-mix(in srgb, var(--accent, var(--pal)) 18%, transparent), transparent 60%),
+        rgba(14, 18, 26, 0.82);
       color: #fff;
       text-decoration: none;
-      text-align: left;
-      font-family: var(--font-ui);
-      cursor: pointer;
-      transition: transform 0.22s ease, border-color 0.22s ease, filter 0.22s ease;
+      transition: transform 0.22s ease, border-color 0.22s ease;
     }
 
-    .tile::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      background:
-        linear-gradient(180deg, rgba(8, 10, 16, 0.15) 0%, rgba(8, 10, 16, 0.72) 62%, rgba(8, 10, 16, 0.92) 100%),
-        var(--art) center / cover no-repeat;
-      transition: transform 0.45s ease;
-    }
+    a.soon-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent, var(--pal)) 80%, #fff); }
 
-    .tile::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      background: linear-gradient(125deg, color-mix(in srgb, var(--accent) 28%, transparent), transparent 45%);
-      opacity: 0.85;
-      pointer-events: none;
-    }
-
-    .tile:hover {
-      transform: translateY(-4px) scale(1.01);
-      border-color: color-mix(in srgb, var(--accent) 90%, #fff);
-      filter: brightness(1.05);
-    }
-
-    .tile:hover::before { transform: scale(1.06); }
-
-    .tile:active { transform: translateY(-1px) scale(1); }
-
-    .tile__body {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      padding: 16px 16px 18px;
-    }
-
-    .tile__game {
+    .soon-card__tag {
       font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: color-mix(in srgb, var(--accent) 80%, #fff);
+      color: color-mix(in srgb, var(--accent, var(--pal)) 80%, #fff);
     }
 
-    .tile__name {
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+    .soon-card__name {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      letter-spacing: 0.03em;
     }
 
-    .tile__meta {
-      font-size: 0.82rem;
-      color: rgba(255, 255, 255, 0.7);
+    .soon-card__text {
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.68);
     }
 
-    .tile__badge {
+    .soon-card__lock {
       position: absolute;
-      top: 12px;
-      right: 12px;
-      z-index: 2;
-      padding: 4px 9px;
-      border-radius: 4px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(0, 0, 0, 0.55);
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      backdrop-filter: blur(6px);
-    }
-
-    .tile__badge--live {
-      border-color: color-mix(in srgb, var(--accent) 70%, transparent);
-      color: #fff;
-    }
-
-    .tile__badge--soon {
-      color: rgba(255, 255, 255, 0.75);
-    }
-
-    /* Theme accents + art */
-    .tile--tcg {
-      --accent: #f0c14a;
-      --art: url("https://cdn.cloudflare.steamstatic.com/steam/apps/3070070/header.jpg");
-    }
-
-    .tile--ff7 {
-      --accent: var(--mako);
-      --art: url("https://cdn.cloudflare.steamstatic.com/steam/apps/39140/header.jpg");
-    }
-
-    .tile--ff7::after {
-      background:
-        radial-gradient(circle at 85% 20%, rgba(61, 255, 176, 0.35), transparent 35%),
-        linear-gradient(125deg, rgba(61, 255, 176, 0.22), transparent 48%);
-    }
-
-    .tile--epoch {
-      --accent: var(--epoch);
-      --art: url("https://cdn.cloudflare.steamstatic.com/steam/apps/899770/header.jpg");
-    }
-
-    .tile--sod2 {
-      --accent: var(--sod2);
-      --art: url("https://cdn.cloudflare.steamstatic.com/steam/apps/495720/header.jpg");
-    }
-
-    .tile--sod2::after {
-      background:
-        radial-gradient(circle at 20% 30%, rgba(232, 184, 74, 0.22), transparent 40%),
-        linear-gradient(125deg, rgba(196, 90, 42, 0.35), transparent 50%);
-    }
-
-    .tile--steam {
-      --accent: var(--steam);
-      --art: url("https://cdn.cloudflare.steamstatic.com/steam/apps/495720/header.jpg");
-    }
-
-    .tile--steam::after {
-      background:
-        radial-gradient(circle at 80% 25%, rgba(102, 192, 244, 0.35), transparent 40%),
-        linear-gradient(125deg, rgba(30, 80, 120, 0.4), transparent 50%);
-    }
-
-    .tile--hades {
-      --accent: var(--hades);
-      --art: url("https://cdn.cloudflare.steamstatic.com/steam/apps/1145360/header.jpg");
-    }
-
-    .tile--hades::after {
-      background:
-        radial-gradient(circle at 70% 80%, rgba(255, 90, 61, 0.4), transparent 40%),
-        linear-gradient(125deg, rgba(180, 40, 20, 0.35), transparent 50%);
-    }
-
-    .tile--diablo {
-      --accent: var(--diablo);
-      --art: url("https://cdn.cloudflare.steamstatic.com/steam/apps/2344520/header.jpg");
-    }
-
-    .tile--diablo::after {
-      background:
-        radial-gradient(circle at 75% 70%, rgba(196, 90, 45, 0.45), transparent 42%),
-        linear-gradient(125deg, rgba(120, 20, 10, 0.4), transparent 50%);
-    }
-
-    .tile--schedule {
-      --accent: var(--schedule);
-      --art: url("https://cdn.cloudflare.steamstatic.com/steam/apps/3164500/header.jpg");
-    }
-
-    .tile--schedule::after {
-      background:
-        radial-gradient(circle at 25% 30%, rgba(255, 180, 80, 0.22), transparent 40%),
-        linear-gradient(125deg, rgba(126, 200, 255, 0.3), transparent 50%);
-    }
-
-    .tile--subnautica {
-      --accent: var(--subnautica);
-      --art: url("https://cdn.cloudflare.steamstatic.com/steam/apps/264710/header.jpg");
-    }
-
-    .tile--subnautica::after {
-      background:
-        radial-gradient(circle at 30% 40%, rgba(61, 224, 200, 0.28), transparent 42%),
-        linear-gradient(125deg, rgba(20, 90, 120, 0.45), transparent 55%);
-    }
-
-    .tile--subnautica2 {
-      --accent: #6fd3ff;
-      --art: url("https://cdn.cloudflare.steamstatic.com/steam/apps/1962700/header.jpg");
-    }
-
-    .tile--subnautica2::after {
-      background:
-        radial-gradient(circle at 28% 35%, rgba(111, 211, 255, 0.3), transparent 44%),
-        linear-gradient(125deg, rgba(40, 70, 140, 0.45), transparent 55%);
-    }
-
-    .tile--grounded {
-      --accent: var(--grounded);
-      --art: url("https://cdn.cloudflare.steamstatic.com/steam/apps/962130/header.jpg");
-    }
-
-    .tile--grounded::after {
-      background:
-        radial-gradient(circle at 30% 35%, rgba(143, 191, 74, 0.32), transparent 44%),
-        linear-gradient(125deg, rgba(80, 110, 40, 0.45), transparent 55%);
-    }
-
-    .tile--grounded2 {
-      --accent: var(--abyss);
-      --art: url("assets/grounded2-into-the-abyss.jpg");
-    }
-
-    .tile--grounded2::after {
-      background:
-        radial-gradient(circle at 28% 70%, rgba(62, 200, 200, 0.32), transparent 48%),
-        linear-gradient(125deg, rgba(18, 50, 90, 0.55), transparent 55%);
-    }
-
-    .tile--shell {
-      --accent: var(--shell);
-      --art: url("https://cdn.cloudflare.steamstatic.com/steam/apps/2584270/header.jpg");
-    }
-
-    .tile--shell::after {
-      background:
-        radial-gradient(circle at 28% 30%, rgba(232, 192, 112, 0.28), transparent 42%),
-        linear-gradient(125deg, rgba(120, 40, 24, 0.5), transparent 55%);
-    }
-
-    .tile--bloodborne {
-      --accent: var(--shell);
-    }
-
-    .tile--bloodborne::after {
-      background:
-        radial-gradient(circle at 28% 30%, rgba(196, 40, 40, 0.3), transparent 42%),
-        linear-gradient(125deg, rgba(90, 14, 14, 0.55), transparent 55%);
-    }
-
-    .tile--soon {
-      opacity: 0.92;
-    }
-
-    .tile--soon:hover { opacity: 1; }
-
-    .tile--banner {
-      grid-column: 1 / -1;
-      min-height: 72px;
-      justify-content: center;
-      --accent: #6a9dff;
-      border-style: dashed;
-      background:
-        linear-gradient(90deg, rgba(30, 70, 140, 0.55), rgba(12, 16, 28, 0.9) 45%, rgba(120, 50, 40, 0.4));
-    }
-
-    .tile--banner::before,
-    .tile--banner::after { display: none; }
-
-    .tile--banner .tile__body {
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      padding: 18px 20px;
-    }
-
-    .tile--banner .tile__name {
-      font-size: 0.95rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      top: 16px;
+      right: 16px;
+      font-size: 1.4rem;
+      opacity: 0.55;
     }
 
     .visitor-count {
@@ -1059,9 +756,7 @@
 
     @media (max-width: 700px) {
       .hud-grid { grid-template-columns: 1fr; }
-      .tile--banner { grid-column: auto; }
       .hero { min-height: auto; padding-top: 88px; }
-      .tools-tab { min-width: 0; flex: 1 1 calc(50% - 6px); font-size: 0.85rem; padding: 0.65rem 0.5rem; }
       .visitors { grid-template-columns: 1fr; }
       .osrs { grid-template-columns: 1fr; }
       .osrs__features { grid-template-columns: 1fr; }
@@ -1094,241 +789,30 @@
 
   <div class="page">
     <header class="hero">
-      <h1 class="hero__brand">GGdropmans</h1>
-      <p class="hero__tag">Welcome to GGdropmans Evil Lair — all tools are free, please enjoy, and consider a small donation if you are enjoying the tools.</p>
-      <p class="hero__sub">Pick a portal below — Midgar mako, Trumbull Valley, Planet 4546B, and more on the way.</p>
+      <h1 class="hero__brand">GGdropman's Games</h1>
+      <p class="hero__tag">Home of GGscape, my own free Old School RuneScape world, and every game I make next.</p>
+      <p class="hero__sub">Play solo or with friends, on your PC or your phone. Everything here is free to play.</p>
       <div class="hero__links">
-        <a class="hero__cta" href="#tools">Browse tools <span aria-hidden="true">↓</span></a>
+        <a class="hero__cta" href="#ggscape">Play GGscape <span aria-hidden="true">↓</span></a>
         <a class="hero__link" href="https://discord.gg/PTwyDTFyR" target="_blank" rel="noopener noreferrer">Join Discord</a>
-        <a class="hero__link" href="#custom-osrs">Custom OSRS</a>
-        <a class="hero__link" href="#visitors">Leave a comment / request a tool</a>
-        <a class="hero__link" href="#donate">Donate to creator</a>
+        <a class="hero__link" href="#next">Coming next</a>
+        <a class="hero__link" href="#visitors">Leave a comment or idea</a>
+        <a class="hero__link" href="#donate">Support the games</a>
       </div>
     </header>
 
-    <section class="hud-section" id="tools" aria-labelledby="tools-title">
+    <section class="hud-section" id="ggscape" aria-labelledby="ggscape-title">
       <div class="hud-section__head">
-        <h2 class="hud-section__title" id="tools-title">Tools</h2>
-        <p class="hud-section__sub">Pick a category — editors stay hidden until you want them.</p>
-      </div>
-
-      <div class="tools-tabs" role="tablist" aria-label="Tool categories">
-        <button type="button" class="tools-tab" role="tab" id="tab-editors" data-tab="editors" aria-controls="panel-editors" aria-selected="true">Editors</button>
-        <button type="button" class="tools-tab" role="tab" id="tab-tables" data-tab="tables" aria-controls="panel-tables" aria-selected="false" tabindex="-1">Tables</button>
-        <button type="button" class="tools-tab" role="tab" id="tab-modmenus" data-tab="modmenus" aria-controls="panel-modmenus" aria-selected="false" tabindex="-1">Mod Menus</button>
-        <button type="button" class="tools-tab" role="tab" id="tab-unlockers" data-tab="unlockers" aria-controls="panel-unlockers" aria-selected="false" tabindex="-1">Unlockers</button>
-      </div>
-
-      <div class="tools-panel is-active" role="tabpanel" id="panel-editors" data-panel="editors" aria-labelledby="tab-editors">
-        <p class="tools-panel__sub">Browser tools for editing save files offline. Load, tweak, download.</p>
-        <nav class="hud-grid" aria-label="Save editors">
-          <a class="tile tile--tcg" href="tools/tcg-editor/editor.html">
-            <span class="tile__badge tile__badge--live">Live</span>
-            <span class="tile__body">
-              <span class="tile__game">Card Shop</span>
-              <span class="tile__name">TCG Card Shop Simulator</span>
-              <span class="tile__meta">Money · inventory · binders</span>
-            </span>
-          </a>
-
-          <a class="tile tile--ff7" href="tools/ff7-editor/editor.html">
-            <span class="tile__badge tile__badge--live">Live</span>
-            <span class="tile__body">
-              <span class="tile__game">Mako Reactor</span>
-              <span class="tile__name">Final Fantasy VII</span>
-              <span class="tile__meta">Steam editor · CT companion linked</span>
-            </span>
-          </a>
-
-          <a class="tile tile--epoch" href="tools/last-epoch-editor/editor.html">
-            <span class="tile__badge tile__badge--live">Live</span>
-            <span class="tile__body">
-              <span class="tile__game">Timeline</span>
-              <span class="tile__name">Last Epoch</span>
-              <span class="tile__meta">Offline · gold · characters</span>
-            </span>
-          </a>
-
-          <a class="tile tile--schedule" href="tools/schedule1-editor/editor.html">
-            <span class="tile__badge tile__badge--live">Live</span>
-            <span class="tile__body">
-              <span class="tile__game">Hyland Point</span>
-              <span class="tile__name">Schedule I</span>
-              <span class="tile__meta">Bank · rank · products</span>
-            </span>
-          </a>
-
-          <a class="tile tile--sod2" href="tools/sod2-editor/editor.html">
-            <span class="tile__badge tile__badge--live">Live</span>
-            <span class="tile__body">
-              <span class="tile__game">Trumbull Valley</span>
-              <span class="tile__name">State of Decay 2</span>
-              <span class="tile__meta">Influence · stockpile · plague hearts</span>
-            </span>
-          </a>
-
-          <a class="tile tile--subnautica" href="tools/subnautica-editor/editor.html">
-            <span class="tile__badge tile__badge--live">Live</span>
-            <span class="tile__body">
-              <span class="tile__game">Planet 4546B</span>
-              <span class="tile__name">Subnautica</span>
-              <span class="tile__meta">Mode · inventory · find saves</span>
-            </span>
-          </a>
-
-          <a class="tile tile--subnautica2" href="tools/subnautica2-editor/editor.html">
-            <span class="tile__badge tile__badge--live">Live</span>
-            <span class="tile__body">
-              <span class="tile__game">Sector Zero</span>
-              <span class="tile__name">Subnautica 2</span>
-              <span class="tile__meta">GVAS · metadata · EA saves</span>
-            </span>
-          </a>
-
-          <a class="tile tile--grounded" href="tools/grounded-editor/editor.html">
-            <span class="tile__badge tile__badge--live">Live</span>
-            <span class="tile__body">
-              <span class="tile__game">The Backyard</span>
-              <span class="tile__name">Grounded</span>
-              <span class="tile__meta">Oodle .csav · + Cheat Engine table</span>
-            </span>
-          </a>
-
-          <a class="tile tile--grounded2" href="tools/grounded2-editor/editor.html">
-            <span class="tile__badge tile__badge--live">Live</span>
-            <span class="tile__body">
-              <span class="tile__game">Into the Abyss</span>
-              <span class="tile__name">Grounded 2</span>
-              <span class="tile__meta">Pond · Oodle .csav · + Cheat Engine table</span>
-            </span>
-          </a>
-
-          <a class="tile tile--diablo" href="tools/soe-editor/editor.html">
-            <span class="tile__badge tile__badge--live">Live</span>
-            <span class="tile__body">
-              <span class="tile__game">Sanctuary of Exile</span>
-              <span class="tile__name">Diablo II SoE</span>
-              <span class="tile__meta">v2 · stats · items · shared stash · .d2s</span>
-            </span>
-          </a>
-
-          <a class="tile tile--shell" href="tools/mortal-shell2-editor/editor.html">
-            <span class="tile__badge tile__badge--live">Live</span>
-            <span class="tile__body">
-              <span class="tile__game">Fallgrim</span>
-              <span class="tile__name">Mortal Shell 2</span>
-              <span class="tile__meta">GVAS · Tar · Glimpse · property scan</span>
-            </span>
-          </a>
-
-          <a class="tile tile--bloodborne" href="tools/bloodborne-editor/editor.html">
-            <span class="tile__badge">Beta</span>
-            <span class="tile__body">
-              <span class="tile__game">bbport PC</span>
-              <span class="tile__name">Bloodborne</span>
-              <span class="tile__meta">Stats · Level · Insight · Echoes</span>
-            </span>
-          </a>
-        </nav>
-      </div>
-
-      <div class="tools-panel" role="tabpanel" id="panel-tables" data-panel="tables" aria-labelledby="tab-tables" hidden>
-        <p class="tools-panel__sub">Cheat Engine .CT files for live RAM edits while the game is running.</p>
-        <nav class="hud-grid" aria-label="Cheat tables">
-          <a class="tile tile--ff7" href="tools/ff7-editor/GGdropmanFF7V1.0.CT" download>
-            <span class="tile__badge tile__badge--live">.CT</span>
-            <span class="tile__body">
-              <span class="tile__game">Mako Reactor</span>
-              <span class="tile__name">FF7 Steam Table v1.0</span>
-              <span class="tile__meta">Pairs with the browser editor</span>
-            </span>
-          </a>
-
-          <a class="tile tile--tcg" href="tools/tcg-editor/GGdropmanTCG_v1.0.CT" download>
-            <span class="tile__badge tile__badge--live">.CT</span>
-            <span class="tile__body">
-              <span class="tile__game">Card Shop</span>
-              <span class="tile__name">TCG Mono Table v1.0</span>
-              <span class="tile__meta">Cheat Engine · Card Shop Simulator.exe</span>
-            </span>
-          </a>
-
-          <a class="tile tile--schedule" href="tools/schedule1-editor/GGdropmanScedule1V1.7.CT" download>
-            <span class="tile__badge tile__badge--live">.CT</span>
-            <span class="tile__body">
-              <span class="tile__game">Hyland Point</span>
-              <span class="tile__name">Schedule I Table v1.7</span>
-              <span class="tile__meta">Cheat Engine · Schedule I</span>
-            </span>
-          </a>
-
-          <a class="tile tile--grounded" href="tools/grounded-editor/GGdropmanGroundedV1.0.CT" download>
-            <span class="tile__badge tile__badge--live">.CT</span>
-            <span class="tile__body">
-              <span class="tile__game">The Backyard</span>
-              <span class="tile__name">Grounded Table v1.0</span>
-              <span class="tile__meta">Speed · jump · vitals · settings</span>
-            </span>
-          </a>
-
-          <a class="tile tile--grounded2" href="tools/grounded2-editor/GGdropmanGrounded2V2.0.CT" download>
-            <span class="tile__badge tile__badge--live">.CT</span>
-            <span class="tile__body">
-              <span class="tile__game">Into the Abyss</span>
-              <span class="tile__name">Grounded 2 Table v2.0</span>
-              <span class="tile__meta">Grounded2Steam · speed / fly / vitals</span>
-            </span>
-          </a>
-
-          <button type="button" class="tile tile--banner" onclick="location.hash='visitors'" aria-label="Request a tool in Visitors">
-            <span class="tile__body">
-              <span class="tile__name">More worlds incoming</span>
-              <span class="tile__meta">Request one in Visitors ↓</span>
-            </span>
-          </button>
-        </nav>
-      </div>
-
-      <div class="tools-panel" role="tabpanel" id="panel-modmenus" data-panel="modmenus" aria-labelledby="tab-modmenus" hidden>
-        <p class="tools-panel__sub">In-game UE4SS menus. Download the zip, then follow the <a href="tools/grounded2-cheatmenu/index.html">install guide</a>.</p>
-        <nav class="hud-grid" aria-label="Mod menus">
-          <a class="tile tile--grounded2" href="tools/grounded2-cheatmenu/GGdropmanGrounded2ModMenu.zip" download>
-            <span class="tile__badge tile__badge--live">ZIP</span>
-            <span class="tile__body">
-              <span class="tile__game">Into the Abyss</span>
-              <span class="tile__name">Grounded 2 Mod Menu</span>
-              <span class="tile__meta">UE4SS · F8 in-game cheats · download zip</span>
-            </span>
-          </a>
-        </nav>
-      </div>
-
-      <div class="tools-panel" role="tabpanel" id="panel-unlockers" data-panel="unlockers" aria-labelledby="tab-unlockers" hidden>
-        <p class="tools-panel__sub">Local Steam tools to list, unlock, or lock achievements for owned games.</p>
-        <nav class="hud-grid" aria-label="Achievement unlockers">
-          <a class="tile tile--steam" href="tools/steam-achievement-unlocker/guide.html">
-            <span class="tile__badge tile__badge--live">CLI</span>
-            <span class="tile__body">
-              <span class="tile__game">Steamworks</span>
-              <span class="tile__name">Achievement Unlocker</span>
-              <span class="tile__meta">Node · SoD2 · any AppID</span>
-            </span>
-          </a>
-        </nav>
-      </div>
-    </section>
-
-    <section class="hud-section" id="custom-osrs" aria-labelledby="custom-osrs-title">
-      <div class="hud-section__head">
-        <h2 class="hud-section__title" id="custom-osrs-title">Custom OSRS</h2>
-        <p class="hud-section__sub">GGdropman's own Old School private server. A full game with its own launcher that updates itself every time you open it.</p>
+        <h2 class="hud-section__title" id="ggscape-title">GGscape</h2>
+        <p class="hud-section__sub">My own Old School private server (also known as Custom OSRS). A full game with its own launcher that updates itself every time you open it.</p>
       </div>
       <div class="osrs">
         <div class="osrs__intro">
-          <span class="osrs__badge">Free · Windows</span>
+          <span class="osrs__badge">Free · Windows · Android</span>
           <p class="osrs__lead">
             Old School with an action-RPG twist: real-time combat, a summoning skill, faster progression and
-            plenty of quality-of-life. Play solo in your own world, or join GGdropman's world with friends.
+            plenty of quality-of-life. Play solo in your own world, or join my world with friends, and take
+            the same character between your PC and your phone.
           </p>
           <ul class="osrs__features">
             <li><strong>ActionCombat</strong>: hack-and-slash swings, target lock and auto-switch</li>
@@ -1337,11 +821,11 @@
             <li><strong>3× XP</strong> on every skill, plus Double XP / Drops events</li>
             <li><strong>GGcracker</strong>: 1/200 drop from anything, packed with loot</li>
             <li><strong>Loot beams</strong> with item names, values and F to loot</li>
-            <li><strong>Rare drop alerts</strong> in chat, server-wide for the big ones</li>
-            <li><strong>Instant clue scrolls</strong>: open and get the reward</li>
-            <li><strong>Gothic skills menu</strong> and a hotbar UI with hotkeys</li>
-            <li><strong>GE hub</strong>: gilded altar, every Slayer master, GGdropman's skill reset</li>
+            <li><strong>36-slot backpack</strong> and instant clue scrolls</li>
+            <li><strong>Casino</strong>: seven slot machines, 8-ball pool and a big-screen TV</li>
+            <li><strong>GE hub</strong>: gilded altar, every Slayer master, skill reset</li>
             <li><strong>Living world</strong>: bots that train and trade real GE offers</li>
+            <li><strong>PC and phone</strong>: one character, synced between both</li>
             <li><strong>Auto-updating launcher</strong>: Play solo or join a friend</li>
           </ul>
         </div>
@@ -1349,17 +833,37 @@
           <h3>Get the game</h3>
           <p>Windows · 110 MB download. The launcher fetches the rest of the game (about 500 MB) on first start, then keeps it updated.</p>
           <a class="donate__btn osrs__btn" id="osrs-download" href="https://github.com/GGmodding/custom-osrs/releases/download/game/Custom-OSRS.zip">Download for Windows</a>
-          <p>Android · small app. Plays in a friend's world: type the host's join address and go (on-screen joystick, tap to interact).</p>
+          <p>Android app. Play solo on your phone or join a friend's world, with an on-screen joystick and tap to interact.</p>
           <a class="donate__btn osrs__btn" id="osrs-download-android" href="https://github.com/GGmodding/custom-osrs/releases/download/game/GGscape.apk">Download for Android</a>
-          <p><button type="button" class="osrs__link" id="osrs-help">How to install</button> · Free, like every tool here.</p>
+          <p><button type="button" class="osrs__link" id="osrs-help">How to install</button> · Free to play.</p>
         </div>
+      </div>
+    </section>
+
+    <section class="hud-section" id="next" aria-labelledby="next-title">
+      <div class="hud-section__head">
+        <h2 class="hud-section__title" id="next-title">Coming next</h2>
+        <p class="hud-section__sub">GGscape is the first game, not the last. New games will show up here as soon as they're playable.</p>
+      </div>
+      <div class="hud-grid">
+        <div class="soon-card" style="--accent: var(--vault)">
+          <span class="soon-card__lock" aria-hidden="true">🔒</span>
+          <span class="soon-card__tag">In the workshop</span>
+          <span class="soon-card__name">Next game</span>
+          <p class="soon-card__text">Something new is being built. Join the Discord to hear about it first and help test it.</p>
+        </div>
+        <a class="soon-card" href="#visitors" style="--accent: var(--mako)">
+          <span class="soon-card__tag">Your idea here</span>
+          <span class="soon-card__name">What should I make?</span>
+          <p class="soon-card__text">Got a game idea, or something you want added to GGscape? Leave it on the board below.</p>
+        </a>
       </div>
     </section>
 
     <section class="hud-section" id="visitors" aria-labelledby="visitors-title">
       <div class="hud-section__head">
         <h2 class="hud-section__title" id="visitors-title">Visitors</h2>
-        <p class="hud-section__sub">Drop a comment, request the next save editor, or ask for a Cheat Engine table. Posts open a GitHub issue so the whole crew can see them.</p>
+        <p class="hud-section__sub">Drop a comment, suggest something for GGscape, pitch a game idea or report a bug. Posts open a GitHub issue so everyone can see them.</p>
       </div>
       <div class="visitors">
         <div class="visitors__panel">
@@ -1372,29 +876,20 @@
               <label>Type
                 <select id="visitor-kind">
                   <option value="comment">Comment / feedback</option>
-                  <option value="editor">Request a save editor</option>
-                  <option value="table">Request a cheat table</option>
-                  <option value="bug">Bug on an existing tool</option>
+                  <option value="idea">Idea / suggestion</option>
+                  <option value="bug">Bug report</option>
                 </select>
               </label>
             </div>
             <label>Game
-              <input id="visitor-game" type="text" maxlength="60" placeholder="Grounded 2, Palworld, Hades II…" list="visitor-game-list" />
+              <input id="visitor-game" type="text" maxlength="60" placeholder="GGscape, or a new game idea" list="visitor-game-list" />
               <datalist id="visitor-game-list">
-                <option value="Grounded"></option>
-                <option value="Grounded 2"></option>
-                <option value="Final Fantasy VII"></option>
-                <option value="Schedule I"></option>
-                <option value="State of Decay 2"></option>
-                <option value="Subnautica"></option>
-                <option value="Subnautica 2"></option>
-                <option value="Last Epoch"></option>
-                <option value="TCG Card Shop Simulator"></option>
-                <option value="Mortal Shell 2"></option>
+                <option value="GGscape"></option>
+                <option value="New game idea"></option>
               </datalist>
             </label>
             <label>Message
-              <textarea id="visitor-message" maxlength="1200" required placeholder="What should we build next? What broke? What slapped?"></textarea>
+              <textarea id="visitor-message" maxlength="1200" required placeholder="What should I add or make next? What broke? What slapped?"></textarea>
             </label>
             <div class="visitors-form__actions">
               <button type="submit" class="visitors-form__submit">Post to GitHub</button>
@@ -1416,13 +911,12 @@
     <section class="hud-section" id="donate" aria-labelledby="donate-title">
       <div class="hud-section__head">
         <h2 class="hud-section__title" id="donate-title">Donate</h2>
-        <p class="hud-section__sub">Fuel the next editor, cheat table, and late-night RE session.</p>
+        <p class="hud-section__sub">Help keep GGscape online and fuel the next game.</p>
       </div>
       <div class="donate">
         <p class="donate__lead">
-          If these save editors and Cheat Engine tables saved you a grind, you can tip GGdropman on PayPal
-          or hang with the crew on Discord.
-          Every bit helps keep the hub expanding.
+          If you're enjoying GGscape, you can tip GGdropman on PayPal or hang with the crew on Discord.
+          Every bit helps keep the world online and the next game moving.
         </p>
         <div class="donate__actions">
           <a class="donate__btn donate__btn--discord" href="https://discord.gg/PTwyDTFyR" target="_blank" rel="noopener noreferrer">
@@ -1434,7 +928,7 @@
           <p class="donate__note">
             Discord: <a href="https://discord.gg/PTwyDTFyR" target="_blank" rel="noopener noreferrer">discord.gg/PTwyDTFyR</a>
             · PayPal: <a href="https://paypal.me/kd19902" target="_blank" rel="noopener noreferrer">paypal.me/kd19902</a>.
-            Optional — tools stay free either way.
+            Optional. The games stay free either way.
           </p>
         </div>
       </div>
@@ -1458,43 +952,16 @@
         <button type="button" class="modal-close" id="credits-close" aria-label="Close">×</button>
       </div>
       <div class="credits-body">
-        <p><strong>Site:</strong> ggdropmansmoddingtools</p>
+        <p><strong>Site:</strong> GGdropman's Games</p>
         <p><strong>Creator:</strong> GGdropman</p>
         <p><strong>Discord:</strong> <a href="https://discord.gg/PTwyDTFyR" target="_blank" rel="noopener noreferrer">discord.gg/PTwyDTFyR</a></p>
         <p><strong>Donate:</strong> <a href="https://paypal.me/kd19902" target="_blank" rel="noopener noreferrer">paypal.me/kd19902</a></p>
         <p><strong>Partner / close friend:</strong> <a href="https://ynot-gzo.github.io/GameZoneOfficial/" target="_blank" rel="noopener noreferrer">GameZone Official</a></p>
-        <p><strong>Save Editors:</strong></p>
+        <p><strong>Games:</strong></p>
         <ul>
-          <li><a href="tools/tcg-editor/editor.html">TCG Card Shop Save Editor</a> — GGdropman</li>
-          <li><a href="tools/ff7-editor/editor.html">Final Fantasy VII Steam Save Editor</a> — GGdropman</li>
-          <li><a href="tools/last-epoch-editor/editor.html">Last Epoch Offline Save Editor</a> — GGdropman</li>
-          <li><a href="tools/schedule1-editor/editor.html">Schedule I Save Editor</a> — GGdropman</li>
-          <li><a href="tools/sod2-editor/editor.html">State of Decay 2 Community Save Editor</a> — GGdropman</li>
-          <li><a href="tools/subnautica-editor/editor.html">Subnautica / Below Zero Save Editor</a> — GGdropman</li>
-          <li><a href="tools/subnautica2-editor/editor.html">Subnautica 2 Save Editor</a> — GGdropman</li>
-          <li><a href="tools/grounded-editor/editor.html">Grounded Save Editor</a> — GGdropman</li>
-          <li><a href="tools/grounded2-editor/editor.html">Grounded 2 Save Editor</a> — GGdropman</li>
-          <li><a href="tools/soe-editor/editor.html">Diablo II Sanctuary of Exile Save Editor</a> — GGdropman (v3 safe backups / stats / items / stash)</li>
-          <li><a href="tools/mortal-shell2-editor/editor.html">Mortal Shell 2 Save Editor</a> — GGdropman (v1 GVAS · Tar / Glimpse / property browser)</li>
-          <li><a href="tools/bloodborne-editor/editor.html">Bloodborne (bbport PC) Save Editor</a> — GGdropman (beta · stats / level / insight / echoes)</li>
+          <li><a href="#ggscape">GGscape</a> (Custom OSRS): GGdropman</li>
         </ul>
-        <p><strong>Cheat Tables:</strong></p>
-        <ul>
-          <li><a href="tools/ff7-editor/GGdropmanFF7V1.0.CT" download>Final Fantasy VII Steam (.CT) v1.0</a> — GGdropman</li>
-          <li><a href="tools/tcg-editor/GGdropmanTCG_v1.0.CT" download>TCG Card Shop Simulator Mono (.CT) v1.0</a> — GGdropman</li>
-          <li><a href="tools/schedule1-editor/GGdropmanScedule1V1.7.CT" download>Schedule I (.CT) v1.7</a> — GGdropman</li>
-          <li><a href="tools/grounded-editor/GGdropmanGroundedV1.0.CT" download>Grounded (.CT) v1.0</a> — GGdropman (speed / jump / vitals)</li>
-          <li><a href="tools/grounded2-editor/GGdropmanGrounded2V2.0.CT" download>Grounded 2 (.CT) v2.0</a> — GGdropman (Into the Abyss · Grounded2Steam activate)</li>
-        </ul>
-        <p><strong>Mod Menus:</strong></p>
-        <ul>
-          <li><a href="tools/grounded2-cheatmenu/GGdropmanGrounded2ModMenu.zip" download>Grounded 2 UE4SS Mod Menu</a> — GGdropman (F8 in-game cheats · Into the Abyss)</li>
-        </ul>
-        <p><strong>Achievement Unlockers:</strong></p>
-        <ul>
-          <li><a href="tools/steam-achievement-unlocker/guide.html">Steam Achievement Unlocker</a> — GGdropman (local Node CLI · SoD2 · any AppID)</li>
-        </ul>
-        <p><strong>Art:</strong> Steam header images used as tile atmosphere only. Grounded 2 tiles use the Into the Abyss key art.</p>
+        <p><strong>GGscape</strong> is a fan-made private server and is not affiliated with Jagex. Old School RuneScape is a trademark of Jagex Ltd.</p>
       </div>
     </div>
   </div>
@@ -1502,7 +969,7 @@
   <div class="modal-overlay" id="osrs-modal" hidden>
     <div class="modal" role="dialog" aria-labelledby="osrs-modal-title">
       <div class="modal-header">
-        <h2 class="modal-title" id="osrs-modal-title">Installing Custom OSRS</h2>
+        <h2 class="modal-title" id="osrs-modal-title">Installing GGscape</h2>
         <button type="button" class="modal-close" id="osrs-close" aria-label="Close">×</button>
       </div>
       <ol class="osrs-steps">
@@ -1510,7 +977,7 @@
         <li>Open <strong>Custom OSRS.exe</strong>. If Windows SmartScreen warns you, click <em>More info</em> then <em>Run anyway</em> (the app isn't signed by a company).</li>
         <li>The first start downloads the game. After that it checks for updates every time you open it.</li>
         <li>Pick <strong>Play solo</strong> for your own world, or <strong>Join friend</strong> to play in a friend's. Log in with any name and password to make your account.</li>
-        <li><strong>On Android:</strong> <a href="https://github.com/GGmodding/custom-osrs/releases/download/game/GGscape.apk">download GGscape.apk</a> on your phone and open it (allow installing from your browser if asked). Type the host's join address and tap <em>Play</em>. The host's game must be open.</li>
+        <li><strong>On Android:</strong> <a href="https://github.com/GGmodding/custom-osrs/releases/download/game/GGscape.apk">download GGscape.apk</a> on your phone and open it (allow installing from your browser if asked). Tap <em>Play solo</em>, or type a friend's join address to play in their world.</li>
       </ol>
       <div class="osrs-modal-actions">
         <a class="donate__btn osrs__btn" href="https://github.com/GGmodding/custom-osrs/releases/download/game/Custom-OSRS.zip">Windows</a>
@@ -1520,15 +987,6 @@
     </div>
   </div>
 
-  <div class="modal-overlay" id="soon-modal" hidden>
-    <div class="modal" role="dialog" aria-labelledby="soon-title">
-      <div class="modal-header">
-        <h2 class="modal-title" id="soon-title">Coming Soon</h2>
-        <button type="button" class="modal-close" id="soon-close" aria-label="Close">×</button>
-      </div>
-      <p class="credits-body">That world’s still locked. More editors are on the radar — TCG, FF7, Last Epoch, Schedule I, State of Decay 2, Subnautica, and Subnautica 2 are ready now.</p>
-    </div>
-  </div>
 
   <script>
     (() => {
@@ -1536,105 +994,28 @@
       const LOCAL_KEY = "gg_visitor_posts_v1";
       const KIND_LABEL = {
         comment: "Comment",
-        editor: "Editor request",
-        table: "Cheat table request",
+        idea: "Idea",
         bug: "Bug report",
       };
 
       const creditsModal = document.getElementById("credits-modal");
-      const soonModal = document.getElementById("soon-modal");
       const openModal = (el) => { el.hidden = false; };
       const closeModal = (el) => { el.hidden = true; };
 
       document.getElementById("credits-btn").addEventListener("click", () => openModal(creditsModal));
       document.getElementById("credits-close").addEventListener("click", () => closeModal(creditsModal));
-      document.getElementById("soon-close").addEventListener("click", () => closeModal(soonModal));
       const osrsModal = document.getElementById("osrs-modal");
       document.getElementById("osrs-help").addEventListener("click", () => openModal(osrsModal));
       document.getElementById("osrs-close").addEventListener("click", () => closeModal(osrsModal));
       osrsModal.addEventListener("click", (e) => { if (e.target === osrsModal) closeModal(osrsModal); });
       creditsModal.addEventListener("click", (e) => { if (e.target === creditsModal) closeModal(creditsModal); });
-      soonModal.addEventListener("click", (e) => { if (e.target === soonModal) closeModal(soonModal); });
-      window.showComingSoon = () => openModal(soonModal);
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
           closeModal(creditsModal);
-          closeModal(soonModal);
           closeModal(osrsModal);
         }
       });
 
-      const TAB_ALIASES = {
-        tools: "editors",
-        editors: "editors",
-        editor: "editors",
-        tables: "tables",
-        table: "tables",
-        cheats: "tables",
-        cheat: "tables",
-        modmenus: "modmenus",
-        mods: "modmenus",
-        mod: "modmenus",
-        menus: "modmenus",
-        cheatmenu: "modmenus",
-        unlockers: "unlockers",
-        unlocker: "unlockers",
-        achievements: "unlockers",
-      };
-
-      const tabButtons = [...document.querySelectorAll(".tools-tab")];
-      const tabPanels = [...document.querySelectorAll(".tools-panel")];
-
-      function activateToolsTab(name, { updateHash = true } = {}) {
-        const id = TAB_ALIASES[name] || "editors";
-        tabButtons.forEach((btn) => {
-          const on = btn.dataset.tab === id;
-          btn.setAttribute("aria-selected", on ? "true" : "false");
-          btn.tabIndex = on ? 0 : -1;
-        });
-        tabPanels.forEach((panel) => {
-          const on = panel.dataset.panel === id;
-          panel.classList.toggle("is-active", on);
-          panel.hidden = !on;
-        });
-        if (updateHash) {
-          const next = "#" + id;
-          if (location.hash !== next) {
-            history.replaceState(null, "", next);
-          }
-        }
-      }
-
-      tabButtons.forEach((btn) => {
-        btn.addEventListener("click", () => activateToolsTab(btn.dataset.tab));
-        btn.addEventListener("keydown", (e) => {
-          const i = tabButtons.indexOf(btn);
-          let next = -1;
-          if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (i + 1) % tabButtons.length;
-          if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (i - 1 + tabButtons.length) % tabButtons.length;
-          if (e.key === "Home") next = 0;
-          if (e.key === "End") next = tabButtons.length - 1;
-          if (next < 0) return;
-          e.preventDefault();
-          tabButtons[next].focus();
-          activateToolsTab(tabButtons[next].dataset.tab);
-        });
-      });
-
-      function syncToolsFromHash() {
-        const raw = (location.hash || "").replace(/^#/, "").toLowerCase();
-        if (!raw) {
-          activateToolsTab("editors", { updateHash: false });
-          return;
-        }
-        if (raw === "tools" || TAB_ALIASES[raw]) {
-          activateToolsTab(raw === "tools" ? "editors" : raw, { updateHash: false });
-          document.getElementById("tools")?.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-      }
-
-      window.addEventListener("hashchange", syncToolsFromHash);
-      syncToolsFromHash();
 
       try {
         const totalKey = "gg_visits_total";
@@ -1680,7 +1061,7 @@
         const feed = document.getElementById("visitors-feed");
         if (!entries.length) {
           feed.innerHTML =
-            '<p class="visitors-empty">No notes yet — be the first to request a tool or leave a tip.</p>';
+            '<p class="visitors-empty">No notes yet. Be the first to leave a comment or an idea.</p>';
           return;
         }
         feed.innerHTML = entries
@@ -1726,10 +1107,10 @@
         const nameMatch = body.match(/\*\*Name:\*\*\s*(.+)/i);
         const gameMatch = body.match(/\*\*Game:\*\*\s*(.+)/i);
         const msgMatch = body.match(/\*\*Message:\*\*\s*([\s\S]+?)(?:\n---|\n\*\*|$)/i);
-        let kind = "comment";
         const kindRaw = (kindMatch && kindMatch[1] || title).toLowerCase();
-        if (/editor/.test(kindRaw)) kind = "editor";
-        else if (/table|cheat/.test(kindRaw)) kind = "table";
+        if (/editor|table|cheat|trainer|mod menu|unlock/.test(kindRaw)) return null;
+        let kind = "comment";
+        if (/idea|suggest/.test(kindRaw)) kind = "idea";
         else if (/bug/.test(kindRaw)) kind = "bug";
         const message =
           (msgMatch && msgMatch[1].trim()) ||
@@ -1779,7 +1160,9 @@
 
         const seen = new Set();
         const merged = [];
-        for (const e of [...local, ...remote, ...curated]) {
+        // Only notes from the GGdropman's Games relaunch on; older ones were about the retired tools.
+        const SINCE = "2027-01-01";
+        for (const e of [...local, ...remote, ...curated].filter((x) => KIND_LABEL[x.kind] && String(x.date || "") >= SINCE)) {
           const key = (e.url || "") + "|" + (e.message || "").slice(0, 80) + "|" + (e.date || "");
           if (seen.has(key)) continue;
           seen.add(key);
@@ -1825,7 +1208,7 @@
           (game || "(none)") +
           "\n\n**Message:**\n" +
           message +
-          "\n\n---\n_Submitted from the GGdropmans hub Visitors board._\n";
+          "\n\n---\n_Submitted from the GGdropman's Games Visitors board._\n";
 
         const url =
           "https://github.com/" +

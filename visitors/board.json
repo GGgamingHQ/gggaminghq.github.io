@@ -1,13 +1,13 @@
 {
-  "updated": "2026-08-02",
-  "note": "Optional curated highlights shown on the hub Visitors board. Live GitHub issues tagged [Visitor] also appear automatically.",
+  "updated": "2027-01-01",
+  "note": "Optional curated highlights shown on the Visitors board. Live GitHub issues tagged [Visitor] (from 2027-01-01 on) also appear automatically.",
   "entries": [
     {
       "kind": "comment",
       "name": "GGdropman",
-      "game": "",
-      "message": "Welcome — leave a comment or request the next editor / cheat table. Posts open a GitHub issue so they stick around for everyone.",
-      "date": "2026-08-02"
+      "game": "GGscape",
+      "message": "Welcome to GGdropman's Games! Leave a comment, an idea for GGscape or a future game, or a bug report. Posts open a GitHub issue so they stick around for everyone.",
+      "date": "2027-01-01"
     }
   ]
 }
